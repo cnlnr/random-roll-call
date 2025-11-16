@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>随机点名</title>
+</head>
+
+<body>
+    <style>
+        body {
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2em;
+        }
+
+        #result {
+            font-size: 10em;
+        }
+
+        #roll {
+            font-size: 1em;
+        }
+    </style>
+    <h1>随机点名</h1>
+    <hr>
+
+    <div id="result"></div>
+
+    <br>
+
+    <button id="roll">开始点名</button>
+
+    <script>
+        // 直接在这里写死名字列表
+        const names = [
+            '张三',
+            '李四',
+            '王五',
+            '赵六'
+        ];
+
+        // 点击按钮随机点名
+        document.getElementById('roll').addEventListener('click', function () {
+            if (!names.length) {
+                document.getElementById('result').textContent = '没有可用名字';
+                return;
+            }
+            const index = Math.floor(Math.random() * names.length);
+            document.getElementById('result').textContent = names[index];
+        });
+    </script>
+</body>
+
+</html>
